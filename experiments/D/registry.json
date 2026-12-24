@@ -1,0 +1,11 @@
+[
+  {"variant": "t1_full", "run": "D_t1", "temperature": 1, "geometry": "cosine+relation", "kd_cosine_weight": 3.0, "kd_relation_weight": 2.0},
+  {"variant": "t3_full", "run": "D_repro", "temperature": 3, "geometry": "cosine+relation", "kd_cosine_weight": 3.0, "kd_relation_weight": 2.0},
+  {"variant": "t5_full", "run": "D_t5", "temperature": 5, "geometry": "cosine+relation", "kd_cosine_weight": 3.0, "kd_relation_weight": 2.0},
+  {"variant": "t1_cosine_only", "run": "D_t1_cos_only", "temperature": 1, "geometry": "cosine_only", "kd_cosine_weight": 3.0, "kd_relation_weight": 0.0},
+  {"variant": "t1_relation_only", "run": "D_t1_rel_only", "temperature": 1, "geometry": "relation_only", "kd_cosine_weight": 0.0, "kd_relation_weight": 2.0},
+  {"variant": "t3_cosine_only", "run": "D_t3_cos_only", "temperature": 3, "geometry": "cosine_only", "kd_cosine_weight": 3.0, "kd_relation_weight": 0.0},
+  {"variant": "t3_relation_only", "run": "D_t3_rel_only", "temperature": 3, "geometry": "relation_only", "kd_cosine_weight": 0.0, "kd_relation_weight": 2.0},
+  {"variant": "t5_cosine_only", "run": "D_t5_cos_only", "temperature": 5, "geometry": "cosine_only", "kd_cosine_weight": 3.0, "kd_relation_weight": 0.0},
+  {"variant": "t5_relation_only", "run": "D_t5_rel_only", "temperature": 5, "geometry": "relation_only", "kd_cosine_weight": 0.0, "kd_relation_weight": 2.0}
+]
