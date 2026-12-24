@@ -1,0 +1,10 @@
+{
+  "device": "cuda",
+  "tf32": false,
+  "batch": 24,
+  "max_abs_diff": 2.857297658920288e-06,
+  "seconds": 71.405,
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "n_classroom": 288,
+  "n_holdout": 5712
+}

@@ -1,0 +1,11 @@
+{
+  "seconds": 3.513,
+  "bootstrap": 3000,
+  "seed": 42,
+  "template_mapping": {
+    "Zero": "a photo of a {}.",
+    "T2": "a blurry photo of a {}.",
+    "T3": "a small {}.",
+    "T4": "a close-up photo of a {}."
+  }
+}

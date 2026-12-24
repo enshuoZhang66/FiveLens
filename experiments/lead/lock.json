@@ -1,0 +1,470 @@
+{
+  "choices": {
+    "42": {
+      "budget": 32,
+      "step": 17,
+      "branch": "CoOp",
+      "candidates": {
+        "4": {
+          "step": 3,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 111
+          },
+          "sha256": "1a46cd7a2be39e1cdd04c654e7f5ea30cb945e34570a14574f58d6be19268cd3",
+          "file": "lead4/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "16": {
+          "step": 5,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 112
+          },
+          "sha256": "2f2f1e9c1e7e458a46b2484e5422cc63fa0f15e5711076f98a65f88ad13ba0eb",
+          "file": "lead16/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "32": {
+          "step": 17,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 113
+          },
+          "sha256": "744c7fb6ebd3187dac439e9f705c07788707dafb5cdd7a0c83cd921507828c67",
+          "file": "lead32/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        }
+      }
+    },
+    "11": {
+      "budget": 16,
+      "step": 15,
+      "branch": "CoOp",
+      "candidates": {
+        "4": {
+          "step": 4,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 112
+          },
+          "sha256": "c695b47322b707628f6b9d6d3aaea98aa2576f07d56d106afa3d410addccbd8a",
+          "file": "lead_study/seed11/lead4/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "16": {
+          "step": 15,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 113
+          },
+          "sha256": "93e0daeaef84e2873dd423f0cc50e102f5f421beefb6e1a1d599d81d5eea164f",
+          "file": "lead_study/seed11/lead16/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "32": {
+          "step": 15,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 113
+          },
+          "sha256": "a8b2b47506dd96f9d43098c7fed5126b90f46257bb6897fc9d3447fc22370d1f",
+          "file": "lead_study/seed11/lead32/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        }
+      }
+    },
+    "37": {
+      "budget": 32,
+      "step": 22,
+      "branch": "CoOp",
+      "candidates": {
+        "4": {
+          "step": 4,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 112
+          },
+          "sha256": "36ae7f8afb73d25fe61e3a71b756aafe1a5866d2de33bd0ef150ca14d36e4ab1",
+          "file": "lead_study/seed37/lead4/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "16": {
+          "step": 14,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 113
+          },
+          "sha256": "2628ddbb3d50b4632a000fea71dff48139692758002811529dc4c71af2078424",
+          "file": "lead_study/seed37/lead16/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "32": {
+          "step": 22,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 114
+          },
+          "sha256": "8000ddc1bcdb48ba91340b01d929221d6c23e9fa22b44fba108a540ad9d014cc",
+          "file": "lead_study/seed37/lead32/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        }
+      }
+    },
+    "89": {
+      "budget": 16,
+      "step": 5,
+      "branch": "CoOp",
+      "candidates": {
+        "4": {
+          "step": 3,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 111
+          },
+          "sha256": "5f9c498ceefd28a4eb89e7d51bf838aa8db8536d71540cbcf6d7b3d51228d2e1",
+          "file": "lead_study/seed89/lead4/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "16": {
+          "step": 5,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 112
+          },
+          "sha256": "6e688e72e2f4f15aaae34cc5349ebf505300124bd51f7ee257a468017d68fe0b",
+          "file": "lead_study/seed89/lead16/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        },
+        "32": {
+          "step": 5,
+          "validation": {
+            "Zero": 109,
+            "Templates": 109,
+            "CoOp": 112
+          },
+          "sha256": "a5429ea8f1a94cc186599fea257101dad177761f187434754ad6241170318731",
+          "file": "lead_study/seed89/lead32/prompt.pt",
+          "audit": {
+            "shape": [
+              4,
+              512
+            ],
+            "eot": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "length": 8,
+            "causal_blocks": 12,
+            "init_max_error": 1.1920928955078125e-07,
+            "classes": [
+              "airplane",
+              "automobile",
+              "bird",
+              "cat",
+              "dog",
+              "truck"
+            ],
+            "template": "a photo of a {}."
+          }
+        }
+      }
+    }
+  },
+  "features_sha256": "f37d230c58dc90df1105a2ec628e688f9093d7c9fdbbdd7d169a49ec3c58705e",
+  "python": "3.9.23",
+  "torch": "2.5.1",
+  "numpy": "2.0.1",
+  "threads": 4,
+  "prompt_sha256": "f9cc50634728c3e14cb7a5037d4662f9c25b3c640495bdcab90ae34aec7e0adc"
+}

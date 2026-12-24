@@ -7,6 +7,22 @@ from lab.reject import cutoff,roc
 from lab.report import output_csv
 from lab.distill import restore,predict
 
+def conditions(x):
+    """Apply the same four conditions to float RGB images in [0,1]."""
+    return {'clean':x,'gray':(x*x.new_tensor([.299,.587,.114])[None,:,None,None]).sum(1,keepdim=True).expand_as(x),
+            'blur':torch.nn.functional.avg_pool2d(torch.nn.functional.pad(x,(2,2,2,2),mode='reflect'),5,stride=1),
+            'dim':.4*x}
+
+def shift_metrics(sim,clean,cal_sim,unknown,y,retain):
+    score=lambda v:v.softmax(1).amax(1)
+    threshold=cutoff(score(cal_sim),retain)
+    pred=sim.argmax(1);good=pred==y;accepted=score(sim)>=threshold
+    record=roc(score(sim),score(unknown))
+    return dict(accuracy=good.float().mean().item(),
+                prediction_changed=(pred!=clean.argmax(1)).float().mean().item(),
+                id_reject=(~accepted).float().mean().item(),accepted_wrong=(accepted&~good).float().mean().item(),
+                auroc_vs_clean_unknown=record['auroc'])
+
 @torch.no_grad()
 def study(out,assets,device):
     torch.set_num_threads(4)
@@ -16,21 +32,13 @@ def study(out,assets,device):
     ids,cal,ood=[d['split'][v] for v in ['test','cal','ood']]
     x=d['x'][ids].float()/255
     y=d['y'][ids]
-    transformations={'clean':x,'gray':(x*x.new_tensor([.299,.587,.114])[None,:,None,None]).sum(1,keepdim=True).expand_as(x),
-                     'blur':torch.nn.functional.avg_pool2d(torch.nn.functional.pad(x,(2,2,2,2),mode='reflect'),5,stride=1),
-                     'dim':.4*x}
+    transformations=conditions(x)
     texts={**dict(zip(TEMPLATES,d['texts'])),'CoOp':load(out/'prompt.pt',device)['weights']['CoOp'],
            'Templates':norm(d['texts'].mean(0))}
     rows=[]
     def evaluate(name,condition,sim,clean,cal_sim,unknown):
-        score=lambda v:v.softmax(1).amax(1)
-        threshold=cutoff(score(cal_sim),c['retain'])
-        pred=sim.argmax(1);good=pred==y;accepted=score(sim)>=threshold
-        record=roc(score(sim),score(unknown))
-        rows.append(dict(model=name,condition=condition,accuracy=good.float().mean().item(),
-            prediction_changed=(pred!=clean.argmax(1)).float().mean().item(),
-            id_reject=(~accepted).float().mean().item(),accepted_wrong=(accepted&~good).float().mean().item(),
-            auroc_vs_clean_unknown=record['auroc']))
+        rows.append(dict(model=name,condition=condition,
+                         **shift_metrics(sim,clean,cal_sim,unknown,y,c['retain'])))
     for condition,images in transformations.items():
         print('condition',condition,flush=True)
         emb=d['f'][ids] if condition=='clean' else norm(torch.cat([visual(pixels(v*255)) for v in images.split(c['batch'])]))
