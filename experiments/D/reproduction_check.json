@@ -1,0 +1,49 @@
+{
+  "fresh_run": "D_repro",
+  "published_run": "runs/classroom",
+  "config_equal": true,
+  "arms": {
+    "CE": {
+      "logits_bitwise_equal": true,
+      "features_bitwise_equal": true,
+      "history_equal": true,
+      "epoch": 15,
+      "params": 210232
+    },
+    "Hard": {
+      "logits_bitwise_equal": true,
+      "features_bitwise_equal": true,
+      "history_equal": true,
+      "epoch": 20,
+      "params": 210232
+    },
+    "KL": {
+      "logits_bitwise_equal": true,
+      "features_bitwise_equal": true,
+      "history_equal": true,
+      "epoch": 19,
+      "params": 210232
+    },
+    "KD": {
+      "logits_bitwise_equal": true,
+      "features_bitwise_equal": true,
+      "history_equal": true,
+      "epoch": 19,
+      "params": 210232
+    }
+  },
+  "published_B": {
+    "seconds": 72.3,
+    "device": "cpu",
+    "threads": 4,
+    "python": "3.10.11",
+    "torch": "2.5.1+cpu"
+  },
+  "fresh_B": {
+    "seconds": 61.302,
+    "device": "cpu",
+    "threads": 4,
+    "python": "3.13.7",
+    "torch": "2.6.0+cpu"
+  }
+}

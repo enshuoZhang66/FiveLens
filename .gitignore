@@ -1,4 +1,6 @@
 .venv/
+.deps/
+_wheels/
 __pycache__/
 *.pyc
 assets/

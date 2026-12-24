@@ -25,6 +25,15 @@ def soft_loss(pred,target,temp):
 def geometry_loss(x,y):
     return (1-(x*y).sum(1)).mean(),F.mse_loss(x@x.T,y@y.T)
 
+def geometry_weights(config):
+    """Weights of the cosine and relation terms in KD; defaults preserve the baseline."""
+    cosine=config.get('kd_cosine_weight',3.0)
+    relation=config.get('kd_relation_weight',2.0)
+    if not all(isinstance(v,(int,float)) and not isinstance(v,bool) and v>=0
+               for v in (cosine,relation)):
+        raise ValueError('KD geometry weights must be nonnegative numbers.')
+    return float(cosine),float(relation)
+
 def augment(x):
     b=len(x)
     x=torch.where(torch.rand(b,1,1,1,device=x.device)<.5,x.flip(-1),x)
@@ -39,6 +48,7 @@ def predict(net,x):
 
 def fit(mode,t,d,c,device):
     seed(c['seed']+313)
+    cosine_weight,relation_weight=geometry_weights(c)
     net=Pocket(t['anchors']).to(device)
     opt=torch.optim.AdamW(net.parameters(),lr=.003,weight_decay=.005)
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,c['epochs'])
@@ -60,7 +70,7 @@ def fit(mode,t,d,c,device):
                 loss=loss+.5*soft_loss(logits,target,c['temperature'])
             if mode=='KD':
                 cosine,relation=geometry_loss(z,t['features'][ids])
-                loss=loss+3*cosine+2*relation
+                loss=loss+cosine_weight*cosine+relation_weight*relation
             opt.zero_grad();loss.backward();opt.step()
             total.append(loss.detach())
         sched.step()

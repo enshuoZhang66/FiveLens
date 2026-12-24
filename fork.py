@@ -5,7 +5,8 @@ from lab.core import jsonout
 from run import STAGES
 
 PARAMS={'lead':['prompt_steps'],'A':['rank','alpha','blend','bottleneck','steps'],
-        'B':['temperature','epochs'],'C':['pgd','eps','robust_epochs'],'D':['retain']}
+        'B':['temperature','epochs','kd_cosine_weight','kd_relation_weight'],
+        'C':['pgd','eps','robust_epochs'],'D':['retain']}
 p=argparse.ArgumentParser()
 p.add_argument('role',choices=PARAMS)
 p.add_argument('dest',type=Path)

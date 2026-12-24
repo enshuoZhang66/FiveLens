@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest,torch,os,json
 from lab.core import load,K,norm
 from lab.adapt import LoRA,cache_logits
-from lab.distill import Pocket,soft_loss,geometry_loss
+from lab.distill import Pocket,soft_loss,geometry_loss,geometry_weights
 from lab.reject import roc,cutoff
 from lab.robust import perturb
 from lab.routing import threshold
@@ -24,6 +24,13 @@ class Algorithms(unittest.TestCase):
         z=norm(torch.randn(8,5))
         self.assertLess(abs(soft_loss(z,z,3.).item()),1e-5)
         self.assertAlmostEqual(sum(geometry_loss(z,z)).item(),0.,places=5)
+    def test_geometry_weights(self):
+        self.assertEqual(geometry_weights({}),(3.,2.))
+        self.assertEqual(geometry_weights({'kd_cosine_weight':0,'kd_relation_weight':2}),(0.,2.))
+        self.assertEqual(geometry_weights({'kd_cosine_weight':0,'kd_relation_weight':0}),(0.,0.))
+        for bad in (-1,True,'2'):
+            with self.assertRaises(ValueError):
+                geometry_weights({'kd_cosine_weight':bad})
     def test_pixel_budget(self):
         net=Pocket(norm(torch.randn(K,32))).eval()
         x=torch.rand(10,3,32,32);y=torch.arange(10)%K

@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "shots": 16,
+  "val": 20,
+  "cal": 24,
+  "pool": 240,
+  "test": 48,
+  "batch": 24,
+  "prompt_steps": 16,
+  "steps": 65,
+  "rank": 4,
+  "alpha": 8,
+  "bottleneck": 64,
+  "blend": 0.25,
+  "epochs": 24,
+  "temperature": 1,
+  "robust_epochs": 4,
+  "eps": [
+    2,
+    4,
+    8
+  ],
+  "pgd": 7,
+  "retain": 0.95,
+  "kd_cosine_weight": 3.0,
+  "kd_relation_weight": 2.0
+}

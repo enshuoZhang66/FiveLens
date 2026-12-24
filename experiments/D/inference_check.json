@@ -1,0 +1,22 @@
+{
+  "purpose": "Local end-to-end sanity check of the validation-selected T=5 full-KD pocket via predict.py; not an evaluation-set protocol and not a substitute for the downstream C/D calibration stages.",
+  "model_variant": "t5_full",
+  "weights": "runs/D_t5/pocket.pt (local training output, not committed)",
+  "gate": "runs/classroom/gate.pt borrowed unchanged from the published baseline, local only",
+  "input": {
+    "file": "runs/D_local_sample.png (exported locally from the cached CIFAR-10 test image, not committed)",
+    "cifar_row": 50489,
+    "true_label": "airplane"
+  },
+  "command": "python predict.py runs/D_local_sample.png --out runs/D_t5_deploy --model KD --rule MCM",
+  "result": {
+    "route": "KD",
+    "closed_class": "飞机",
+    "rule": "MCM",
+    "score": 0.1876383125782013,
+    "threshold": 0.1750224232673645,
+    "decision": "飞机",
+    "edge_confidence": 0.9306445717811584
+  },
+  "correct": true
+}
