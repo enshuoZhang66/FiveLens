@@ -1,5 +1,7 @@
 # FiveLens 开放集图像分拣实验
 
+**A 模块实测**　[同等参数下的 Adapter、LoRA 与 Tip 对照](experiments/A/README.md) · [离线交互页](experiments/A/index.html) · [配置](experiments/A/config.json) · [结果表](experiments/A/results)
+
 [五人分工](TEAM.md) · [协作与提交](CONTRIBUTING.md) · [基准实验记录](RESULTS.md) · [论文和代码来源](SOURCES.md) · [复现说明](REPRODUCE.md)
 
 ## 组员从这里开始

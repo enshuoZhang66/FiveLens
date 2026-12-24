@@ -1,0 +1,54 @@
+{
+  "base": "533b78266177e610d465265ed15c8e1e18af4a3e",
+  "feature_sha256": "f37d230c58dc90df1105a2ec628e688f9093d7c9fdbbdd7d169a49ec3c58705e",
+  "skip_per_class": 144,
+  "extra_per_class": 200,
+  "shots": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "draws": [
+    11,
+    37,
+    89,
+    107,
+    211
+  ],
+  "init_seed": 143,
+  "ranks": [
+    2,
+    4,
+    8
+  ],
+  "alpha_over_rank": 2,
+  "widths": [
+    10,
+    16,
+    32,
+    64
+  ],
+  "blend": 0.25,
+  "steps": 65,
+  "adapter_lr": 0.002,
+  "lora_lr": 0.001,
+  "controlled_lr": 0.001,
+  "tip_alphas": [
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "tip_betas": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "bootstrap": 5000,
+  "bootstrap_seed": 42
+}

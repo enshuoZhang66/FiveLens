@@ -1,0 +1,50 @@
+{
+  "python": "3.10.11",
+  "torch": "2.5.1+cpu",
+  "numpy": "1.26.4",
+  "threads": 4,
+  "device": "cpu",
+  "bank_seconds": 296.32853969999996,
+  "equal_logit_max": {
+    "R8": 0.0,
+    "H10": 0.0,
+    "Tip": 0.0
+  },
+  "lead_step": 17,
+  "lead_file_sha256": "1a9cbf2943de5d3648b974f325b64a185e5b2521e55f357d385f54d9f6923d82",
+  "fusion_trials": [
+    {
+      "visual": "H10",
+      "coop_weight": 0.5,
+      "correct": 113
+    },
+    {
+      "visual": "H10",
+      "coop_weight": 0.25,
+      "correct": 113
+    },
+    {
+      "visual": "H10",
+      "coop_weight": 0.75,
+      "correct": 114
+    }
+  ],
+  "selected_fusion": {
+    "visual": "H10",
+    "coop_weight": 0.75,
+    "correct": 114
+  },
+  "bank_hashes": {
+    "clean": "2d7838f62b88885367be522e16aede0aab7a67c557f41aae908846fb7eb1f179",
+    "gray": "6ef51d16e1e83080db5bda5f9628866a1ee7de108a670c3b46814dc5adf97a26",
+    "blur": "0ee55db9e893819ab60d84c702f3492582729b294948438e6ebdf437c20fca35",
+    "dim": "ca0a7d837cf96cfda50ef4d17287877eb43740601b8e664b224f9c529dc87825"
+  },
+  "split_sizes": {
+    "public": 288,
+    "clean": 1200,
+    "gray": 1200,
+    "blur": 1200,
+    "dim": 1200
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FiveLens · A 视觉适配实验</title>
+<style>
+:root{--ink:#142541;--mut:#51657e;--teal:#006f68;--blue:#4758bb;--orange:#b9561b;--hair:#dbe3ec}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f2f5f9;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1190px;margin:auto;padding:0 24px}header{padding-top:24px;padding-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#b8cde6;font:600 13px 'Segoe UI',sans-serif;letter-spacing:1.4px}
+.top strong{font-size:21px;letter-spacing:-.6px;color:#fff}.top strong em{font-style:normal;color:#81e2ca}
+.hero{background:#142744;color:white;border-top:4px solid #66d6b8}
+h1{font-size:clamp(25px,3vw,38px);margin:18px 0 6px;letter-spacing:-1px}
+.desc{color:#ceddf0;margin:0 0 4px;font-size:16px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin:18px 0}
+section{background:white;border-radius:15px;border:1px solid var(--hair);padding:22px 24px;min-width:0}
+h2{font-size:19px;margin:0 0 7px}h2 span{font:600 13px monospace;color:var(--teal);margin-right:10px}
+p{color:var(--mut);margin:5px 0 12px;font-size:14px}.flex{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+button,select{color:var(--ink);font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--hair);border-radius:8px;background:#fff;padding:6px 12px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:#143253;border-color:#143253;color:white}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 17px}
+#bars>div{display:grid;grid-template-columns:106px auto 68px;align-items:center;height:34px;font-size:14px;gap:9px}
+.track{background:#edf1f6;border-radius:4px;overflow:hidden}.fill{height:14px;border-radius:4px}
+#bars b{text-align:right;font-size:16px}
+.note{margin:15px 0 0;padding:12px 14px;border-radius:9px;background:#ecf6f5;color:#175550;font-size:14px;line-height:1.7}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:8px 9px;border-bottom:1px solid #ebeff3}th{color:#52637c;background:#f4f7fb;font-weight:600}
+th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}
+svg{width:100%;height:auto;display:block}svg text{font-size:13px;fill:#51657e}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 2px;font-weight:600;font-size:13px}
+.key i{display:inline-block;height:9px;width:9px;border-radius:50%;margin-right:5px}
+#heat td,#matrix td{border:2px solid white;text-align:center;padding:8px}
+#heat th,#matrix th{text-align:center}
+#heat td.best{box-shadow:inset 0 0 0 2px #efac50;font-weight:700}
+footer{color:var(--mut);padding:18px 0 32px}a{color:var(--teal)}small{color:var(--mut)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.top{font-size:11px}.top strong{font-size:18px}main,header{padding-inline:14px}section{padding:16px 14px}#bars>div{grid-template-columns:90px auto 62px;gap:6px}}
+</style></head><body>
+<div class="hero"><header><div class="top"><strong>Five<em>Lens</em>　/　A</strong><span>CLIP ViT-B/32　 ·　 CIFAR-10</span></div>
+<h1>同样 10,240 个参数，谁更怕模糊？</h1>
+<div class="desc">原图上 Adapter 比 LoRA 多答对 14 张。把同一批图片模糊后，LoRA 反超 59 张。</div>
+</header></div>
+<main>
+<div class="grid">
+<section><h2><span>01</span>切换输入条件，看排名如何变化</h2>
+<p>每类训练 16 张，固定验证选步与权重。横轴为准确率，范围 0–100%。</p>
+<div id="tabs"></div><div id="bars"></div><div class="note" id="pair" aria-live="polite"></div></section>
+<section><h2><span>02</span>换一批训练图片，优势还在吗？</h2>
+<p>每个样本量取 5 组支持集，折线为扩展原图的平均准确率。</p>
+<div class="key" id="legend"></div><div id="lines"></div>
+<div class="note" id="repeat"></div></section>
+</div>
+<section><div class="flex"><h2><span>03</span>参数、存储与分类质量</h2><small id="kind"></small></div>
+<p>H 表示 Adapter 瓶颈宽度，R 表示 LoRA 的秩。两者的参数按 FP32 计，Tip 另计特征和整数标签。</p>
+<div class="scroll" id="cost"></div></section>
+<div class="grid">
+<section><h2><span>04</span>Tip 的 30 组验证结果</h2><p>单元格数字为验证集 120 张中答对的数量。描边为选中的组合。</p>
+<div class="scroll" id="heat"></div><div class="note">Tip 没有梯度更新。96 个键和对应标签共占 192.75 KiB，相当于任一等参数分支增量体积的 4.82 倍。</div></section>
+<section><div class="flex"><h2><span>05</span>验证准确率随训练步数的变化</h2><select id="curve"></select></div><p>每步用全部支持集更新一次。验证正确数并列时保留较早的权重。</p><div id="curveplot"></div><div class="note" id="chosen"></div></section>
+<section><div class="flex"><h2><span>06</span>哪一类最容易混淆？</h2><select id="sel"></select></div><p id="matrixlabel"></p><div class="scroll" id="matrix"></div></section>
+<section><h2><span>07</span>从答对到答错</h2><p>单模板原本答对，至少一条 A 支路答错。按当前条件列出前 6 张。</p><div class="scroll" id="cases"></div><p>编号对应 CIFAR-10 官方测试集，从 0 开始。橙色文字标记误判。</p></section>
+</div>
+<footer>来源　FiveLens 课堂基准 533b782 · 扩展图与课堂子集不重叠，曾纳入组长的汇总分析。分数差的区间只反映图片抽样波动。<br>查看同目录 README.md 和 results/ 获取实验协议、逐图预测及复现方法。本页不访问网络。</footer></main>
+<script>
+const D=/*DATA*/;
+const el=id=>document.getElementById(id), pc=x=>(100*x).toFixed(2)+'%',num=x=>(100*x).toFixed(2);
+const models={Zero:'单模板',H10:'Adapter H10',R8:'LoRA R8',Tip:'Tip-Adapter',CoOp17:'CoOp 17 步',Fusion:'CoOp 融合'};
+const names={...models,H10_lr1:'H10 同学习率',H16:'Adapter H16',H32:'Adapter H32',H64:'Adapter H64',R2:'LoRA R2',R4:'LoRA R4'};
+const colors={H10:'#007f74',R8:'#5262c6',Tip:'#c65f23',Zero:'#8595ab',CoOp17:'#62768b',Fusion:'#3f566f'};
+const splits={clean:'原图',gray:'灰度',blur:'模糊',dim:'变暗',public:'课堂基准'};
+let split='clean';
+const fmt=(x,n=2)=>Number(x).toFixed(n);
+function table(id,heads,body){el(id).innerHTML='<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function plot(id,series,ticks,labels,highlight=-1){
+ const X=i=>47+i*379/(labels.length-1),Y=a=>187-161*(a-ticks[0])/(ticks.at(-1)-ticks[0]);
+ let s='<svg viewBox="0 0 456 221" role="img" aria-label="准确率百分比曲线">';
+ ticks.forEach(v=>s+='<path stroke="#dfe6ed" d="M47 '+Y(v)+'H426"/><text x="38" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>');
+ labels.forEach((lab,i)=>{if(lab)s+='<text x="'+X(i)+'" y="211" text-anchor="middle">'+lab+'</text>'});
+ for(const [k,vs] of Object.entries(series)){
+ const color=colors[k]||'#007f74';
+ s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.7" points="'+vs.map((v,i)=>[X(i),Y(v)].join(',')).join(' ')+'"/>';
+ vs.forEach((a,i)=>{if(vs.length<12||i==highlight)s+='<circle cx="'+X(i)+'" cy="'+Y(a)+'" r="'+(i==highlight?6:4)+'" stroke="white" stroke-width="1.5" fill="'+color+'"><title>'+names[k]+' '+fmt(a)+'%</title></circle>'});
+ }
+ el(id).innerHTML=s+'</svg>'
+}
+function repeats(){
+ const keys=['H10','R8','Tip'],series={};
+ for(const k of keys)series[k]=D.repeat_summary.filter(r=>r.model==k).map(r=>100*r.mean);
+ el('legend').innerHTML=keys.map(k=>'<span><i style="background:'+colors[k]+'"></i>'+names[k]+'</span>').join('');
+ plot('lines',series,[91,91.5,92,92.5],['1 张','4 张','8 张','16 张']);
+ const info=D.repeat_summary.find(x=>x.model=='H10'&&x.shots=='16');
+ el('repeat').innerHTML='每类 16 张时，Adapter 平均 <b>'+pc(info.mean)+'</b>，LoRA 平均 <b>'+pc(series.R8.at(-1)/100)+'</b>。五组配对中 Adapter 赢了 '+info.wins_r8+' 组，输了 '+info.losses_r8+' 组。'
+}
+function heat(){
+ const xs=[.5,1,2,4,8,16],ys=[1,2,5,10,20];table('heat',['β ＼ α',...xs],ys.map(y=>[y,...xs.map(x=>D.tip_grid.find(r=>+r.alpha==x&&+r.beta==y).val_correct)]));
+ const vals=D.tip_grid.map(r=>+r.val_correct),max=Math.max(...vals),min=Math.min(...vals);
+ document.querySelectorAll('#heat tbody td:not(:first-child)').forEach(td=>{const f=(+td.innerText-min)/(max-min||1);td.style.background='rgba(0,117,105,'+(.06+.88*f)+')';if(f>.64)td.style.color='white';if(+td.innerText==max)td.className='best'})
+}
+function curve(){
+ let k=el('curve').value,s=D.selection.find(x=>x.model==k),vs=D.validation.filter(x=>x.model==k).map(r=>100*r.val_correct/120);
+ let low=Math.floor(Math.min(...vs))-1,hi=Math.ceil(Math.max(...vs))+1;
+ plot('curveplot',{[k]:vs},[low,(low+hi)/2,hi],vs.map((v,i)=>i%16==0?i+1:''),s.step-1);
+ el('chosen').innerHTML='验证集选中第 <b>'+s.step+'</b> 步，答对 <b>'+s.val_correct+'/120</b>。学习率 '+s.lr+'，可训练参数 '+Number(s.params).toLocaleString('en-US')+' 个。'
+}
+function matrix(){
+ const k=el('sel').value,rows=D.confusion.filter(x=>x.model==k&&x.split==split),cn=rows.map(x=>x.truth);
+ el('matrixlabel').innerText=splits[split]+' · 行是真实类别，列是预测类别。';
+ table('matrix',['真值',...cn],rows.map(r=>[r.truth,...cn.map(c=>r[c])]));
+ document.querySelectorAll('#matrix tbody tr').forEach((tr,i)=>Array.from(tr.children).slice(1).forEach((td,j)=>{const f=+td.innerText/(split=='public'?48:200);td.style.background='rgba('+(i==j?'0,117,105':'196,76,31')+','+(.03+.9*f)+')';if(f>.65)td.style.color='white'}))
+}
+function render(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key==split));
+ const rows=D.scores.filter(r=>r.split==split),n=rows[0].n;
+ el('bars').innerHTML=rows.filter(r=>r.model in models).sort((a,b)=>b.acc-a.acc).map(r=>'<div><span>'+names[r.model]+'</span><div class="track" title="'+r.correct+' / '+r.n+'"><div class="fill" style="width:'+pc(r.acc)+';background:'+colors[r.model]+'"></div></div><b>'+pc(r.acc)+'</b></div>').join('');
+ const pair=D.paired.find(r=>r.split==split&&r.model=='H10'&&r.reference=='R8');
+ el('pair').innerHTML='相对 LoRA，Adapter 多答对 '+pair.gain+' 张，也多答错 '+pair.loss+' 张。净变化 <b>'+num(pair.delta)+'</b> 个百分点，95% 配对区间为 ['+num(pair.lo)+', '+num(pair.hi)+']。';
+ el('kind').innerText=splits[split]+' · '+n+' 张';
+ table('cost',['方法','训练参数','增量 KiB','验证正确 /120','评测正确','准确率','宏 F1','ECE'],rows.filter(r=>!['Fusion','CoOp17'].includes(r.model)).map(r=>{
+ let s=D.selection.find(v=>v.model==r.model);
+ return [names[r.model],s?Number(s.params).toLocaleString('en-US'):0,s?+s.payload_bytes/1024:0,s?s.val_correct:'—',r.correct,pc(r.acc),fmt(r.macro_f1,4),pc(r.ece)]}));
+ matrix();
+ table('cases',['编号','真值','H10','R8','Tip'],D.regressions.filter(x=>x.split==split).slice(0,6).map(r=>[r.test_id,r.truth,...['H10','R8','Tip'].map(k=>r[k]==r.truth?r[k]:'<b style="color:#af4715">'+r[k]+'</b>')]))
+}
+for(let [k,title] of Object.entries(splits)){
+ const b=document.createElement('button');b.dataset.key=k;b.innerText=title;b.onclick=()=>{split=k;render()};el('tabs').append(b)
+}
+for(let [k,title] of Object.entries(names)){
+ el('sel').add(new Option(title,k));if(k.startsWith('H')||k.startsWith('R'))el('curve').add(new Option(title,k))
+}
+el('sel').value='H10';el('sel').onchange=matrix;el('curve').onchange=curve;render();repeats();curve();heat();
+</script></body></html>
